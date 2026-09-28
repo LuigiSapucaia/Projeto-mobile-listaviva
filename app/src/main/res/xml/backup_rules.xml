@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!--
+       RNF05: nenhum segredo (token, senha) deve ser incluído no backup.
+       O banco Room de dados do usuário (listas, itens) pode ser incluído
+       normalmente, pois não contém credenciais.
+    -->
+</full-backup-content>

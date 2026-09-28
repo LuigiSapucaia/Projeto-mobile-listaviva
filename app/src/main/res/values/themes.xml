@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        Tema "casca" exigido pelo Android para a Activity antes do Compose
+        assumir o desenho da tela. A paleta de cores REAL do app (Fase 4/14)
+        vive em ui/theme/Theme.kt (ListaVivaTheme), não aqui.
+    -->
+    <style name="Theme.ListaViva" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>

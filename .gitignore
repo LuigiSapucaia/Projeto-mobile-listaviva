@@ -1,0 +1,20 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+
+# Segredos — RNF05 (Fase 7)
+app/google-services.json
+*.jks
+*.keystore
+keystore.properties
+
+# Wrapper (o .jar é baixado automaticamente pelo Android Studio ou por `gradle wrapper`)
+gradle/wrapper/gradle-wrapper.jar

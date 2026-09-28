@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ListaViva</string>
+
+    <!-- Mensagens de erro (Fase 14, RNF12) — traduzidas a partir de AppError -->
+    <string name="error_network">Sem conexão com a internet. Verifique sua rede e tente novamente.</string>
+    <string name="error_timeout">A operação demorou demais. Tente novamente.</string>
+    <string name="error_server">O servidor não respondeu corretamente. Tente novamente em instantes.</string>
+    <string name="error_invalid_response">Não foi possível entender a resposta do servidor.</string>
+    <string name="error_database">Não foi possível salvar os dados no aparelho.</string>
+    <string name="error_auth_invalid_credentials">E-mail ou senha incorretos.</string>
+    <string name="error_auth_email_in_use">Este e-mail já está cadastrado.</string>
+    <string name="error_auth_weak_password">A senha precisa ter pelo menos 6 caracteres.</string>
+    <string name="error_auth_user_not_found">Não encontramos uma conta com este e-mail.</string>
+    <string name="error_auth_unknown">Não foi possível autenticar. Tente novamente.</string>
+    <string name="error_validation_name_length">O nome deve ter entre 1 e 50 caracteres.</string>
+    <string name="error_validation_quantity">A quantidade deve estar entre 1 e 999.</string>
+    <string name="error_validation_category_duplicate">Já existe uma categoria com esse nome nesta lista.</string>
+    <string name="error_validation_generic">Verifique os dados informados.</string>
+    <string name="error_unknown">Algo deu errado. Tente novamente.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- RNF05: sem exclusões específicas de segredo, pois nenhum segredo é persistido pelo app. -->
+    </cloud-backup>
+</data-extraction-rules>
