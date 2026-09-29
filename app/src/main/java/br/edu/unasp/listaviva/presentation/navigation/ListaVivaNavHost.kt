@@ -27,12 +27,17 @@ import br.edu.unasp.listaviva.presentation.profile.ProfileEditScreen
 import br.edu.unasp.listaviva.presentation.profile.ProfileScreen
 import br.edu.unasp.listaviva.presentation.profile.ProfileViewModel
 import br.edu.unasp.listaviva.presentation.profile.SettingsScreen
+import br.edu.unasp.listaviva.presentation.splash.SPLASH_LOADING_MILLIS
+import br.edu.unasp.listaviva.presentation.splash.SPLASH_REVEAL_MILLIS
 import br.edu.unasp.listaviva.presentation.splash.SplashDestination
 import br.edu.unasp.listaviva.presentation.splash.SplashScreen
 import br.edu.unasp.listaviva.presentation.splash.SplashViewModel
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.delay
 
+private const val MIN_SPLASH_MILLIS = (SPLASH_LOADING_MILLIS + SPLASH_REVEAL_MILLIS).toLong()
 @Composable
 fun ListaVivaNavHost() {
     val navController = rememberNavController()
@@ -42,6 +47,7 @@ fun ListaVivaNavHost() {
         composable<Route.Splash> {
             val viewModel: SplashViewModel = koinViewModel()
             val destination by viewModel.destination.collectAsState()
+            val splashStartedAt = remember { System.currentTimeMillis() }
 
             LaunchedEffect(destination) {
                 val route = when (destination) {
@@ -50,6 +56,8 @@ fun ListaVivaNavHost() {
                     SplashDestination.Onboarding -> Route.Onboarding
                     SplashDestination.Lists -> Route.Lists
                 }
+                val elapsed = System.currentTimeMillis() - splashStartedAt
+                if (elapsed < MIN_SPLASH_MILLIS) delay(MIN_SPLASH_MILLIS - elapsed)
                 navController.navigate(route) {
                     popUpTo(Route.Splash) { inclusive = true }
                 }
