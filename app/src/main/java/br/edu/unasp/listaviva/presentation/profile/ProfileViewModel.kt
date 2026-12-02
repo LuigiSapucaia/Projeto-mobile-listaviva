@@ -62,6 +62,16 @@ class ProfileViewModel(
         }
     }
 
+    /** RF06 ampliada: a pessoa escolhe uma foto da galeria (Photo Picker) pra personalizar o perfil.
+     *  [localPath] já é o caminho do arquivo copiado para o armazenamento do app — ver ProfileEditScreen. */
+    fun onPhotoSelected(localPath: String) {
+        val current = (_uiState.value as? ProfileUiState.Content)?.user ?: return
+        viewModelScope.launch {
+            val result = updateProfile(current.copy(photoUrl = localPath))
+            if (result is AppResult.Failure) _events.send(ProfileEvent.ShowError(result.error))
+        }
+    }
+
     fun onSignOut() {
         viewModelScope.launch {
             signOut()

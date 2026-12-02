@@ -108,7 +108,8 @@ fun ListaVivaNavHost() {
                     viewModel = viewModel, padding = padding,
                     onCreateList = { navController.navigate(Route.ListForm()) },
                     onEditList = { list -> navController.navigate(Route.ListForm(list.id)) },
-                    onOpenList = { list -> navController.navigate(Route.ListItems(list.id, list.typeId)) }
+                    onOpenList = { list -> navController.navigate(Route.ListItems(list.id, list.typeId)) },
+                    onOpenSettings = { navController.navigate(Route.Settings) }
                 )
             }
         }

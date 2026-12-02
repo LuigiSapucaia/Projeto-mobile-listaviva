@@ -18,3 +18,5 @@ keystore.properties
 
 # Wrapper (o .jar é baixado automaticamente pelo Android Studio ou por `gradle wrapper`)
 gradle/wrapper/gradle-wrapper.jar
+
+app/release/

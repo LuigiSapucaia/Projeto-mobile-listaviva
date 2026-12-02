@@ -1,5 +1,6 @@
 package br.edu.unasp.listaviva.presentation.lists
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,7 +26,10 @@ import br.edu.unasp.listaviva.presentation.error.toMessage
 fun ListFormScreen(viewModel: ListFormViewModel) {
     val uiState by viewModel.uiState.collectAsState()
 
-    Column(Modifier.fillMaxSize().padding(24.dp)) {
+    Column(
+        Modifier.fillMaxSize().padding(24.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
         Text(if (uiState.isEditing) "Editar lista" else "Nova lista", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(24.dp))
 
@@ -57,7 +61,7 @@ fun ListFormScreen(viewModel: ListFormViewModel) {
             Text(it.toMessage(), color = MaterialTheme.colorScheme.error)
         }
 
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(32.dp))
         Button(onClick = viewModel::onSave, enabled = !uiState.isSaving, modifier = Modifier.fillMaxWidth().height(48.dp)) {
             Text("Salvar")
         }

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -26,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import br.edu.unasp.listaviva.presentation.components.GoogleSignInButton
 import br.edu.unasp.listaviva.presentation.error.toMessage
 import kotlinx.coroutines.launch
 
@@ -65,15 +65,16 @@ fun LoginScreen(
         ) { if (isLoading) CircularProgressIndicator(modifier = Modifier.size(20.dp)) else Text("Entrar") }
 
         Spacer(Modifier.height(12.dp))
-        OutlinedButton(
+        GoogleSignInButton(
             onClick = {
                 scope.launch {
                     val idToken = GoogleSignInHelper.requestIdToken(context)
                     if (idToken != null) viewModel.onGoogleIdTokenReceived(idToken)
                 }
             },
-            enabled = !isLoading, modifier = Modifier.fillMaxWidth()
-        ) { Text("Continuar com o Google") }
+            enabled = !isLoading,
+            isLoading = isLoading
+        )
 
         Spacer(Modifier.height(16.dp))
         TextButton(onClick = onNavigateToRegister, modifier = Modifier.align(Alignment.CenterHorizontally)) {
